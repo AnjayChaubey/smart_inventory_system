@@ -1,17 +1,17 @@
-# SmartInventory
+# Smart Inventory System
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9?style=flat-square)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Active-10b981?style=flat-square)](https://github.com/Lucky0nly/SmartInventory)
+[![Status](https://img.shields.io/badge/Status-Active-10b981?style=flat-square)](https://github.com/AnjayChaubey/smart_inventory_system)
 ![JavaScript](https://img.shields.io/badge/JavaScript-84.9%25-f1e05a?style=flat-square)
 ![C++](https://img.shields.io/badge/C%2B%2B-14.4%25-00599c?style=flat-square)
 
-**A full-stack inventory management system with role-based access control, real-time stock tracking, and secure transaction processing.**
+**A refreshed inventory management system with role-based access control, stock tracking, billing workflows, and a cleaner React frontend.**
 
 ---
 
 ## Overview
 
-SmartInventory is an enterprise-grade inventory management solution featuring a high-performance C++ backend with OOP design patterns and a modern JavaScript frontend. It supports multi-user workflows with granular permission controls, automated billing, and comprehensive sales analytics.
+Smart Inventory System is a full-stack inventory solution featuring a C++ backend with OOP design patterns and a modern Vite + React frontend. It supports multi-user workflows, low-stock awareness, billing flows, and a more polished dashboard experience for your fork.
 
 ---
 
@@ -120,12 +120,12 @@ if (currentUser->canViewReports()) {
 ## Directory Structure
 
 ```
-SmartInventory/
+smart_inventory_system/
 ├── frontend/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── App.js
+│   │   ├── InventoryWorkspace.jsx
+│   │   ├── main.jsx
+│   │   └── theme.css
 │   ├── package.json
 │   └── README.md
 ├── InventoryBackend.cpp
@@ -180,10 +180,10 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## Author
 
-**Lucky0nly**
+**Anjay Chaubey**
 
-- GitHub: [@Lucky0nly](https://github.com/Lucky0nly)
-- Project: [SmartInventory](https://github.com/Lucky0nly/SmartInventory)
+- Source inspiration: [Lucky0nly/SmartInventory](https://github.com/Lucky0nly/SmartInventory)
+- Fork repository: [AnjayChaubey/smart_inventory_system](https://github.com/AnjayChaubey/smart_inventory_system)
 
 ---
 

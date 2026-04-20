@@ -28,7 +28,7 @@ import {
 const translations = {
   en: {
     "welcome": "Welcome Back!",
-    "subtitle": "SIMBAT Inventory System",
+    "subtitle": "Smart Inventory System",
     "select_role": "Select Role to Demo:",
     "dashboard": "Dashboard",
     "inventory": "Inventory",
@@ -50,7 +50,7 @@ const translations = {
   },
   zh: {
     "welcome": "欢迎回来！",
-    "subtitle": "SIMBAT 库存系统",
+    "subtitle": "Smart Inventory System",
     "select_role": "选择演示角色：",
     "dashboard": "仪表板",
     "inventory": "库存",
@@ -72,7 +72,7 @@ const translations = {
   },
   ar: {
     "welcome": "مرحبًا بعودتك!",
-    "subtitle": "نظام جرد SIMBAT",
+    "subtitle": "Smart Inventory System",
     "select_role": "اختر دورًا للعرض التوضيحي:",
     "dashboard": "لوحة القيادة",
     "inventory": "المخزون",
@@ -94,7 +94,7 @@ const translations = {
   },
   jp: {
     "welcome": "おかえりなさい！",
-    "subtitle": "SIMBAT 在庫システム",
+    "subtitle": "Smart Inventory System",
     "select_role": "デモの役割を選択:",
     "dashboard": "ダッシュボード",
     "inventory": "在庫",
@@ -147,16 +147,16 @@ const useTranslation = () => useContext(LanguageContext);
 // --- CONFIGURATION & THEME ---
 const THEME = {
   colors: {
-    primary: '#7e2fed', // Electric Purple
-    secondary: '#A8D5E3',
-    accent: '#FDE68A',
-    background: '#FDFDFD',
+    primary: '#0f766e',
+    secondary: '#ccfbf1',
+    accent: '#f59e0b',
+    background: '#f3f7f2',
     surface: '#FFFFFF',
-    textPrimary: '#374151',
-    textSecondary: '#6B7280',
+    textPrimary: '#1f2937',
+    textSecondary: '#64748b',
     danger: '#EF4444',
     success: '#10B981',
-    border: '#E5E7EB'
+    border: '#dbe4de'
   }
 };
 
@@ -186,7 +186,7 @@ const BackendAPI = {
 // --- COMPONENTS ---
 
 const Button = ({ children, variant = 'primary', onClick, className = '', icon: Icon, disabled }) => {
-  const baseStyle = "px-4 py-2 rounded-xl font-medium transition-all duration-200 flex items-center gap-2 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed";
+  const baseStyle = "ui-button px-4 py-2 rounded-xl font-medium transition-all duration-200 flex items-center gap-2 shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed";
   
   const styleMap = {
     primary: { backgroundColor: THEME.colors.primary, color: 'white' },
@@ -210,7 +210,7 @@ const Button = ({ children, variant = 'primary', onClick, className = '', icon: 
 };
 
 const Card = ({ children, className = '', title, highlight, action }) => (
-  <div className={`bg-white rounded-2xl p-6 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] border border-gray-50 ${className}`}>
+  <div className={`panel-card bg-white rounded-2xl p-6 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] border border-gray-50 ${className}`}>
     {(title || action) && (
       <div className="flex items-center justify-between mb-4">
         {title && (
@@ -226,7 +226,7 @@ const Card = ({ children, className = '', title, highlight, action }) => (
   </div>
 );
 
-const Badge = ({ type, children }) => {
+const Badge = ({ type, children, className = '' }) => {
   const colors = {
     success: { bg: '#D1FAE5', text: '#065F46' },
     warning: { bg: '#FEF3C7', text: '#92400E' },
@@ -236,7 +236,7 @@ const Badge = ({ type, children }) => {
   const style = colors[type] || colors.info;
   return (
     <span 
-      className="px-2 py-1 rounded-md text-xs font-semibold"
+      className={`px-2 py-1 rounded-md text-xs font-semibold ${className}`}
       style={{ backgroundColor: style.bg, color: style.text }}
     >
       {children}
@@ -249,16 +249,16 @@ const LoginScreen = ({ onLogin }) => {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4 relative overflow-hidden">
-      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 rounded-full bg-[#A8D5E3] opacity-20 blur-3xl"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 rounded-full bg-[#7e2fed] opacity-20 blur-3xl"></div>
+    <div className="login-shell min-h-screen flex items-center justify-center bg-gray-50 p-4 relative overflow-hidden">
+      <div className="login-shell__orb login-shell__orb--mint absolute top-[-10%] left-[-10%] w-96 h-96 rounded-full opacity-20 blur-3xl"></div>
+      <div className="login-shell__orb login-shell__orb--gold absolute bottom-[-10%] right-[-10%] w-96 h-96 rounded-full opacity-20 blur-3xl"></div>
 
-      <Card className="w-full max-w-md z-10 backdrop-blur-sm bg-white/90">
+      <Card className="login-card w-full max-w-md z-10 backdrop-blur-sm bg-white/90">
         <div className="text-center mb-10">
-          <div className="w-24 h-24 mx-auto bg-white rounded-2xl flex items-center justify-center mb-6 relative overflow-hidden shadow-sm border border-gray-100">
+          <div className="brand-mark w-24 h-24 mx-auto bg-white rounded-2xl flex items-center justify-center mb-6 relative overflow-hidden shadow-sm border border-gray-100">
              <img 
                src="/logo.png" 
-               alt="SIMBAT Logo" 
+               alt="Smart Inventory logo" 
                className="w-full h-full object-contain"
                onError={(e) => {
                  e.target.onerror = null; 
@@ -267,28 +267,29 @@ const LoginScreen = ({ onLogin }) => {
              />
           </div>
           
-          <h1 className="text-5xl font-extrabold text-black tracking-tight">SIMBAT</h1>
+          <h1 className="brand-heading text-5xl font-extrabold text-black tracking-tight">Smart Inventory</h1>
           <p className="text-gray-500 mt-2">{t('welcome')}</p>
+          <p className="text-sm text-slate-500 mt-2">{t('subtitle')}</p>
         </div>
 
         <div className="space-y-4">
           <p className="text-sm font-medium text-gray-600 mb-2">{t('select_role')}</p>
           <div className="grid grid-cols-1 gap-3">
-            <button onClick={() => onLogin('admin')} className="p-4 rounded-xl border border-gray-200 hover:border-[#7e2fed] hover:bg-purple-50 transition-all flex items-center gap-3 group">
+            <button onClick={() => onLogin('admin')} className="role-option role-option--admin p-4 rounded-xl border border-gray-200 transition-all flex items-center gap-3 group">
               <div className="p-2 bg-purple-100 rounded-lg text-[#7e2fed] group-hover:bg-[#7e2fed] group-hover:text-white transition-colors"><Settings size={20} /></div>
               <div className="text-left">
                 <h3 className="font-bold text-gray-700">Admin</h3>
                 <p className="text-xs text-gray-500">Full Access</p>
               </div>
             </button>
-            <button onClick={() => onLogin('manager')} className="p-4 rounded-xl border border-gray-200 hover:border-[#A8D5E3] hover:bg-blue-50 transition-all flex items-center gap-3 group">
+            <button onClick={() => onLogin('manager')} className="role-option role-option--manager p-4 rounded-xl border border-gray-200 transition-all flex items-center gap-3 group">
               <div className="p-2 bg-blue-100 rounded-lg text-[#4AA3C0] group-hover:bg-[#4AA3C0] group-hover:text-white transition-colors"><TrendingUp size={20} /></div>
               <div className="text-left">
                 <h3 className="font-bold text-gray-700">Manager</h3>
                 <p className="text-xs text-gray-500">Inventory & Reports</p>
               </div>
             </button>
-            <button onClick={() => onLogin('cashier')} className="p-4 rounded-xl border border-gray-200 hover:border-[#FDE68A] hover:bg-yellow-50 transition-all flex items-center gap-3 group">
+            <button onClick={() => onLogin('cashier')} className="role-option role-option--cashier p-4 rounded-xl border border-gray-200 transition-all flex items-center gap-3 group">
               <div className="p-2 bg-yellow-100 rounded-lg text-yellow-600 group-hover:bg-yellow-400 group-hover:text-white transition-colors"><ShoppingCart size={20} /></div>
               <div className="text-left">
                 <h3 className="font-bold text-gray-700">Cashier</h3>
@@ -380,19 +381,19 @@ const Dashboard = ({ inventory, salesHistory }) => {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="relative overflow-hidden">
+        <Card className="stat-card relative overflow-hidden">
           <div className="absolute right-0 top-0 p-4 opacity-10"><DollarSign size={100} /></div>
           <p className="text-gray-500 text-sm">{t('total_revenue')}</p>
           <h2 className="text-3xl font-bold text-gray-800 mt-2">${totalRevenue.toFixed(2)}</h2>
           <Badge type="success" className="mt-2 inline-block">+12.5% from last week</Badge>
         </Card>
-        <Card className="relative overflow-hidden">
+        <Card className="stat-card relative overflow-hidden">
           <div className="absolute right-0 top-0 p-4 opacity-10"><Package size={100} /></div>
           <p className="text-gray-500 text-sm">{t('total_products')}</p>
           <h2 className="text-3xl font-bold text-gray-800 mt-2">{inventory.length}</h2>
           <span className="text-xs text-gray-400">Active Inventory</span>
         </Card>
-        <Card className="relative overflow-hidden">
+        <Card className="stat-card relative overflow-hidden">
           <div className="absolute right-0 top-0 p-4 opacity-10"><AlertCircle size={100} /></div>
           <p className="text-gray-500 text-sm">{t('low_stock_alerts')}</p>
           <h2 className="text-3xl font-bold text-[#EF4444] mt-2">{lowStockItems.length}</h2>
@@ -464,8 +465,8 @@ const BillsViewer = ({ salesHistory }) => {
       
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Bill List */}
-        <div className={`${selectedBill ? 'hidden lg:block lg:w-1/2' : 'w-full'} bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden`}>
-          <table className="w-full text-left">
+        <div className={`${selectedBill ? 'hidden lg:block lg:w-1/2' : 'w-full'} surface-panel bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden`}>
+          <table className="data-table w-full text-left">
             <thead className="bg-gray-50">
               <tr>
                 <th className="p-4 text-sm font-semibold text-gray-600">Bill ID</th>
@@ -500,7 +501,7 @@ const BillsViewer = ({ salesHistory }) => {
         {/* Bill Detail View */}
         {selectedBill && (
           <div className="w-full lg:w-1/2 animate-fade-in">
-            <div className="bg-white rounded-2xl shadow-lg border border-purple-100 p-6 relative overflow-hidden">
+            <div className="invoice-panel bg-white rounded-2xl shadow-lg border border-purple-100 p-6 relative overflow-hidden">
               <div className="absolute top-0 right-0 p-4 opacity-5"><Receipt size={120} /></div>
               <button onClick={() => setSelectedBill(null)} className="lg:hidden mb-4 flex items-center gap-2 text-gray-500"><ArrowLeft size={16}/> Back</button>
               
@@ -588,7 +589,7 @@ const InventoryManager = ({ inventory, setInventory, role }) => {
           <input 
             type="text" 
             placeholder={t('search_placeholder')}
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#7e2fed]/50 transition-all"
+            className="surface-input w-full pl-10 pr-4 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#7e2fed]/50 transition-all"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -598,9 +599,9 @@ const InventoryManager = ({ inventory, setInventory, role }) => {
         )}
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="surface-panel bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left">
+          <table className="data-table w-full text-left">
             <thead className="bg-gray-50">
               <tr>
                 <th className="p-4 text-sm font-semibold text-gray-600">Product Name</th>
@@ -645,8 +646,8 @@ const InventoryManager = ({ inventory, setInventory, role }) => {
 
       {/* Modal for Add/Edit */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/20 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md animate-slide-up overflow-hidden">
+        <div className="modal-overlay fixed inset-0 bg-black/20 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="modal-card bg-white rounded-2xl shadow-2xl w-full max-w-md animate-slide-up overflow-hidden">
             <div className="p-4 bg-purple-50 border-b border-purple-100 flex justify-between items-center">
               <h3 className="font-bold text-gray-700">{isEditing ? 'Edit Product' : 'Add Product'}</h3>
               <button onClick={() => setIsModalOpen(false)} className="text-gray-400 hover:text-gray-600"><X size={20}/></button>
@@ -654,21 +655,21 @@ const InventoryManager = ({ inventory, setInventory, role }) => {
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <div>
                 <label className="block text-sm text-gray-500 mb-1">Product Name</label>
-                <input required className="w-full p-2 rounded-lg border focus:border-purple-400 outline-none" value={currentItem.name} onChange={e => setCurrentItem({...currentItem, name: e.target.value})} />
+                <input required className="surface-input w-full p-2 rounded-lg border focus:border-purple-400 outline-none" value={currentItem.name} onChange={e => setCurrentItem({...currentItem, name: e.target.value})} />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm text-gray-500 mb-1">Price ($)</label>
-                  <input required type="number" step="0.01" className="w-full p-2 rounded-lg border focus:border-purple-400 outline-none" value={currentItem.price} onChange={e => setCurrentItem({...currentItem, price: e.target.value})} />
+                  <input required type="number" step="0.01" className="surface-input w-full p-2 rounded-lg border focus:border-purple-400 outline-none" value={currentItem.price} onChange={e => setCurrentItem({...currentItem, price: e.target.value})} />
                 </div>
                 <div>
                   <label className="block text-sm text-gray-500 mb-1">Stock Qty</label>
-                  <input required type="number" className="w-full p-2 rounded-lg border focus:border-purple-400 outline-none" value={currentItem.stock} onChange={e => setCurrentItem({...currentItem, stock: e.target.value})} />
+                  <input required type="number" className="surface-input w-full p-2 rounded-lg border focus:border-purple-400 outline-none" value={currentItem.stock} onChange={e => setCurrentItem({...currentItem, stock: e.target.value})} />
                 </div>
               </div>
               <div>
                 <label className="block text-sm text-gray-500 mb-1">Category</label>
-                <select className="w-full p-2 rounded-lg border focus:border-purple-400 outline-none bg-white" value={currentItem.category} onChange={e => setCurrentItem({...currentItem, category: e.target.value})}>
+                <select className="surface-select w-full p-2 rounded-lg border focus:border-purple-400 outline-none bg-white" value={currentItem.category} onChange={e => setCurrentItem({...currentItem, category: e.target.value})}>
                   <option value="">Select Category</option>
                   <option value="Stationery">Stationery</option>
                   <option value="Electronics">Electronics</option>
@@ -769,16 +770,16 @@ const BillingSystem = ({ inventory, setInventory, onCompleteSale }) => {
   const filteredProducts = inventory.filter(i => i.name.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6 h-[calc(100vh-140px)]">
+    <div className="billing-layout flex flex-col lg:flex-row gap-6 h-[calc(100vh-140px)]">
       {/* LEFT: Product Grid (Only show in Cart Mode) */}
-      <div className={`flex-1 overflow-y-auto pr-2 ${billStage === 'preview' ? 'hidden lg:block lg:opacity-50 lg:pointer-events-none' : ''}`}>
+      <div className={`catalog-panel flex-1 overflow-y-auto pr-2 ${billStage === 'preview' ? 'hidden lg:block lg:opacity-50 lg:pointer-events-none' : ''}`}>
         <div className="mb-4 sticky top-0 bg-[#FDFDFD] z-10 py-2">
            <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
             <input 
               type="text" 
               placeholder={t('search_placeholder')}
-              className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#A8D5E3]"
+              className="surface-input w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#A8D5E3]"
               value={search}
               onChange={e => setSearch(e.target.value)}
             />
@@ -790,7 +791,7 @@ const BillingSystem = ({ inventory, setInventory, onCompleteSale }) => {
             <div 
               key={item.id} 
               onClick={() => addToCart(item)}
-              className={`bg-white p-4 rounded-xl border border-gray-100 shadow-sm cursor-pointer transition-all hover:shadow-md hover:border-[#A8D5E3] group relative overflow-hidden ${item.stock === 0 ? 'opacity-50 pointer-events-none' : ''}`}
+              className={`product-card bg-white p-4 rounded-xl border border-gray-100 shadow-sm cursor-pointer transition-all hover:shadow-md hover:border-[#A8D5E3] group relative overflow-hidden ${item.stock === 0 ? 'opacity-50 pointer-events-none' : ''}`}
             >
               <div className="h-24 w-full bg-gray-50 rounded-lg mb-3 flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
                 {item.category === 'Stationery' ? '✏️' : item.category === 'Electronics' ? '💡' : '🍵'}
@@ -806,7 +807,7 @@ const BillingSystem = ({ inventory, setInventory, onCompleteSale }) => {
       </div>
 
       {/* RIGHT: Cart / Bill Preview */}
-      <div className="w-full lg:w-96 flex flex-col bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300">
+      <div className="checkout-panel w-full lg:w-96 flex flex-col bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-300">
         <div className="p-4 bg-gray-50 border-b border-gray-100 flex justify-between items-center">
           <h3 className="font-bold text-gray-700 flex items-center gap-2">
             {billStage === 'preview' ? <Receipt size={18}/> : <ShoppingCart size={18}/>} 
@@ -931,10 +932,10 @@ const App = () => {
   }
 
   return (
-    <div className="flex h-screen bg-[#FDFDFD] font-sans text-[#374151] overflow-hidden">
+    <div className="app-shell flex h-screen bg-[#FDFDFD] font-sans text-[#374151] overflow-hidden">
       {/* SIDEBAR */}
       <aside className={`
-        fixed inset-y-0 left-0 z-30 w-64 bg-white border-r border-gray-100 transform transition-transform duration-300 ease-in-out
+        app-sidebar fixed inset-y-0 left-0 z-30 w-64 bg-white border-r border-gray-100 transform transition-transform duration-300 ease-in-out
         ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 lg:static
       `}>
         <div className="h-20 flex items-center px-8 border-b border-gray-50">
@@ -947,7 +948,7 @@ const App = () => {
                onError={(e) => { e.target.onerror = null; e.target.src = "https://cdn-icons-png.flaticon.com/512/3753/3753024.png" }}
              />
            </div>
-           <h1 className="text-xl font-bold bg-gradient-to-r from-[#7e2fed] to-[#A8D5E3] bg-clip-text text-transparent">SIMBAT</h1>
+           <h1 className="text-xl font-bold bg-gradient-to-r from-[#0f766e] to-[#f59e0b] bg-clip-text text-transparent">Smart Inventory</h1>
         </div>
 
         <div className="p-4 space-y-2">
@@ -956,13 +957,10 @@ const App = () => {
               key={item.id}
               onClick={() => { setView(item.id); setIsMobileMenuOpen(false); }}
               className={`
-                w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200
-                ${view === item.id 
-                  ? `bg-[${THEME.colors.secondary}]/20 text-[${THEME.colors.primary}] shadow-sm` 
-                  : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
-                }
+                nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200
+                ${view === item.id ? 'nav-item--active shadow-sm' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}
               `}
-              style={view === item.id ? { backgroundColor: '#EFF6FF', color: '#7e2fed' } : {}}
+              style={view === item.id ? { backgroundColor: '#dff7ef', color: '#0f766e' } : {}}
             >
               <item.icon size={20} />
               {item.label}
@@ -974,7 +972,7 @@ const App = () => {
           <div className="relative">
             <select 
               onChange={(e) => changeLanguage(e.target.value)}
-              className="w-full p-2 pl-8 rounded-lg border border-gray-200 bg-gray-50 text-gray-600 text-sm appearance-none cursor-pointer"
+              className="surface-select w-full p-2 pl-8 rounded-lg border border-gray-200 bg-gray-50 text-gray-600 text-sm appearance-none cursor-pointer"
               defaultValue={language}
             >
               <option value="en">English</option>
@@ -990,7 +988,7 @@ const App = () => {
           <div className="flex items-center gap-3 px-4 py-3">
             <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-pink-300 to-blue-300"></div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-bold text-gray-700 truncate">Lucky Kumar</p>
+              <p className="text-sm font-bold text-gray-700 truncate">Anjay Chaubey</p>
               <p className="text-xs text-gray-400 capitalize">{userRole}</p>
             </div>
             <button onClick={handleLogout} className="text-gray-400 hover:text-red-400"><LogOut size={18}/></button>
@@ -999,9 +997,9 @@ const App = () => {
       </aside>
 
       {/* MAIN CONTENT */}
-      <main className="flex-1 flex flex-col h-screen overflow-hidden relative">
+      <main className="app-main flex-1 flex flex-col h-screen overflow-hidden relative">
         {/* HEADER */}
-        <header className="h-20 bg-white/80 backdrop-blur-md border-b border-gray-50 flex items-center justify-between px-6 lg:px-10 z-20">
+        <header className="app-header h-20 bg-white/80 backdrop-blur-md border-b border-gray-50 flex items-center justify-between px-6 lg:px-10 z-20">
            <div className="flex items-center gap-4">
              <button onClick={() => setIsMobileMenuOpen(true)} className="lg:hidden text-gray-500"><Menu/></button>
              <h2 className="text-xl font-bold text-gray-800 capitalize">{view.replace('-', ' ')}</h2>
@@ -1017,7 +1015,7 @@ const App = () => {
         </header>
 
         {/* CONTENT AREA */}
-        <div className="flex-1 overflow-y-auto p-6 lg:p-10">
+        <div className="app-content flex-1 overflow-y-auto p-6 lg:p-10">
           {view === 'dashboard' && <Dashboard inventory={inventory} salesHistory={salesHistory} />}
           {view === 'inventory' && <InventoryManager inventory={inventory} setInventory={setInventory} role={userRole} />}
           {view === 'billing' && <BillingSystem inventory={inventory} setInventory={setInventory} onCompleteSale={handleCompleteSale} />}
